@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas Santos — Portfólio de Serviços</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F7F6F3; --ink: #181614; --accent: #1A4FD6;
+    --accent-pale: #EDF1FF; --muted: #6B6760; --border: #E3E0DA; --white: #FFFFFF;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .header-name { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: var(--ink); }
+  .header-role { font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 3px; }
+  .header-contacts { display: flex; gap: 20px; align-items: center; }
+  .header-contact { display: flex; align-items: center; gap: 7px; text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; transition: color 0.2s; }
+  .header-contact:hover { color: var(--accent); }
+
+  .intro { background: var(--accent); padding: 56px 48px; }
+  .intro-inner { max-width: 860px; }
+  .intro-label { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 16px; }
+  .intro-title { font-size: clamp(28px, 4vw, 48px); font-weight: 800; line-height: 1.1; letter-spacing: -1px; color: white; margin-bottom: 20px; }
+  .intro-sub { font-size: 15px; color: rgba(255,255,255,0.72); font-weight: 400; line-height: 1.75; max-width: 640px; }
+  .intro-sub strong { color: white; font-weight: 600; }
+
+  .sobre { background: var(--white); border-bottom: 1px solid var(--border); padding: 56px 48px; }
+  .sobre-inner { max-width: 860px; }
+  .sec-label { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .sobre-p { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 16px; font-weight: 400; }
+  .sobre-p strong { color: var(--ink); font-weight: 600; }
+  .sobre-quote { margin-top: 28px; padding: 20px 24px; background: var(--accent-pale); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+  .sobre-quote p { font-size: 16px; font-weight: 600; color: var(--accent); line-height: 1.5; font-style: italic; }
+
+  .servicos { padding: 56px 48px; max-width: 960px; margin: 0 auto; }
+  .servicos-label { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .servicos-title { font-size: clamp(22px, 3vw, 32px); font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .servicos-sub { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 40px; max-width: 560px; }
+
+  .service-item { background: var(--white); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+  .service-item.principal { border-color: var(--accent); }
+  .service-header { padding: 28px 32px; display: flex; align-items: center; gap: 16px; }
+  .service-item.principal .service-header { background: var(--accent); }
+  .svc-icon { width: 42px; height: 42px; border-radius: 8px; background: var(--accent-pale); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
+  .service-item.principal .svc-icon { background: rgba(255,255,255,0.15); color: white; }
+  .svc-info { flex: 1; }
+  .svc-name { font-size: 17px; font-weight: 700; letter-spacing: -0.2px; color: var(--ink); line-height: 1.2; }
+  .service-item.principal .svc-name { color: white; }
+  .svc-obj { font-size: 13px; color: var(--muted); margin-top: 4px; font-weight: 400; line-height: 1.5; }
+  .service-item.principal .svc-obj { color: rgba(255,255,255,0.7); }
+  .svc-badge { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; background: rgba(255,255,255,0.18); color: white; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .service-body { padding: 0 32px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .service-item.principal .service-body { background: #f0f4ff; }
+  .e-lbl { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; margin-top: 24px; }
+  .e-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .e-list li { font-size: 13px; color: var(--ink); font-weight: 400; padding-left: 18px; position: relative; line-height: 1.55; }
+  .e-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 1px; }
+
+  .contato { background: var(--ink); padding: 56px 48px; display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .contato-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: #4B7BFF; margin-bottom: 12px; }
+  .contato-title { font-size: clamp(20px, 2.5vw, 30px); font-weight: 800; letter-spacing: -0.5px; color: white; line-height: 1.2; }
+  .contato-links { display: flex; flex-direction: column; gap: 12px; min-width: 280px; }
+  .clink { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 10px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); text-decoration: none; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .clink:hover { background: rgba(26,79,214,0.12); border-color: rgba(26,79,214,0.35); transform: translateX(4px); }
+  .clink-icon { width: 38px; height: 38px; border-radius: 7px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+  .clink-icon.ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .clink-type { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #484440; font-weight: 600; }
+  .clink-value { font-size: 14px; color: white; font-weight: 500; margin-top: 2px; }
+
+  footer { background: var(--ink); border-top: 1px solid rgba(255,255,255,0.05); padding: 20px 48px; text-align: center; }
+  footer p { font-size: 12px; color: #38352F; }
+
+  @media (max-width: 768px) {
+    .header { padding: 20px; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .header-contacts { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .intro { padding: 40px 20px; }
+    .sobre { padding: 40px 20px; }
+    .servicos { padding: 40px 20px; }
+    .service-body { grid-template-columns: 1fr; gap: 0; }
+    .contato { padding: 40px 20px; flex-direction: column; align-items: flex-start; }
+    footer { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div>
+    <div class="header-name">Lucas Santos</div>
+    <div class="header-role">Especialista em Tráfego Pago · Negócios Locais</div>
+  </div>
+  <div class="header-contacts">
+    <a href="https://wa.me/5511940156597" class="header-contact" target="_blank">💬 (11) 94015-6597</a>
+    <a href="mailto:lucassantos.adsbr@gmail.com" class="header-contact">✉️ lucassantos.adsbr@gmail.com</a>
+    <a href="https://instagram.com/o__lucas_santos" class="header-contact" target="_blank">📸 @o__lucas_santos</a>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="intro-inner">
+    <p class="intro-label">Portfólio de Serviços</p>
+    <h1 class="intro-title">Seu negócio merece<br>clientes de verdade.</h1>
+    <p class="intro-sub">Chega de investir em anúncios e não saber o que está funcionando. <strong>Cuido da estratégia, dos números e das otimizações</strong> — pra você focar no que realmente importa: atender bem e crescer.</p>
+  </div>
+</section>
+
+<section class="sobre">
+  <div class="sobre-inner">
+    <p class="sec-label">Quem sou eu</p>
+    <p class="sobre-p">Antes de trabalhar com tráfego pago, tentei crescer meus próprios negócios no digital. <strong>Errei, testei, perdi dinheiro</strong> — e aprendi o que nenhum curso ensina direito: o que realmente faz diferença quando é o seu bolso que está em jogo.</p>
+    <p class="sobre-p">No meio dessa jornada, conheci <strong>Pedro Sobral</strong> — referência máxima em tráfego pago no Brasil — e decidi me especializar de verdade. Hoje uso esse conhecimento pra fazer negócios locais crescerem <strong>muito mais rápido do que conseguiriam por conta própria.</strong></p>
+    <div class="sobre-quote">
+      <p>"Minha régua de sucesso é você colocar mais dinheiro no seu bolso do que no meu."</p>
+    </div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <p class="servicos-label">O que eu entrego</p>
+  <h2 class="servicos-title">Serviços & Entregáveis</h2>
+  <p class="servicos-sub">Cinco serviços independentes. Podem ser contratados separadamente ou em conjunto, conforme a necessidade do seu negócio.</p>
+
+  <div class="service-item principal">
+    <div class="service-header">
+      <div class="svc-icon">📊</div>
+      <div class="svc-info">
+        <div class="svc-name">Gestão de Tráfego Pago</div>
+        <div class="svc-obj">Criar, gerenciar e otimizar campanhas com base em dados reais — gerando mais vendas, leads e oportunidades de negócio.</div>
+      </div>
+      <div class="svc-badge">Principal</div>
+    </div>
+    <div class="service-body">
+      <div>
+        <p class="e-lbl">O que você recebe</p>
+        <ul class="e-list">
+          <li>Planejamento estratégico de campanhas</li>
+          <li>Criação e configuração nas plataformas de anúncios</li>
+          <li>Análise diária + otimizações com foco em performance</li>
+          <li>Relatório quinzenal de desempenho</li>
+          <li>Reunião estratégica mensal</li>
+        </ul>
+      </div>
+      <div>
+        <p class="e-lbl">O que não está incluso</p>
+        <p style="font-size:13px; color: var(--muted); margin-top: 24px; line-height: 1.65;">Criação de criativos (imagens/vídeos), gestão de redes sociais e produção de conteúdo orgânico não fazem parte deste serviço.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-header">
+      <div class="svc-icon">⚙️</div>
+      <div class="svc-info">
+        <div class="svc-name">Setup Inicial de Contas de Anúncios</div>
+        <div class="svc-obj">Configuração completa da conta — pixel, públicos, ativos e rastreamento — para rodar tráfego do jeito certo desde o início.</div>
+      </div>
+    </div>
+    <div class="service-body">
+      <div>
+        <p class="e-lbl">O que você recebe</p>
+        <ul class="e-list">
+          <li>Criação e configuração do Pixel</li>
+          <li>Criação dos públicos a serem trabalhados</li>
+          <li>Conexão de ativos à conta de negócios</li>
+          <li>Rastreamento completo do comportamento dos usuários</li>
+        </ul>
+      </div>
+      <div>
+        <p class="e-lbl">O que não está incluso</p>
+        <p style="font-size:13px; color: var(--muted); margin-top: 24px; line-height: 1.65;">Gestão contínua de campanhas não faz parte deste serviço.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-header">
+      <div class="svc-icon">🎬</div>
+      <div class="svc-info">
+        <div class="svc-name">Roteirização de Anúncios</div>
+        <div class="svc-obj">Roteiros prontos para gravar e testar novas abordagens — sem saturar o público ou queimar verba com criativos repetitivos.</div>
+      </div>
+    </div>
+    <div class="service-body">
+      <div>
+        <p class="e-lbl">O que você recebe</p>
+        <ul class="e-list">
+          <li>Referências de anúncios para o seu nicho</li>
+          <li>Roteiros completos: gancho, corpo e CTA</li>
+          <li>Variações de ganchos para testes e escala</li>
+          <li>Estruturas de anúncios validadas pelo mercado</li>
+        </ul>
+      </div>
+      <div>
+        <p class="e-lbl">O que não está incluso</p>
+        <p style="font-size:13px; color: var(--muted); margin-top: 24px; line-height: 1.65;">Gravação, edição ou qualquer produção audiovisual não fazem parte deste serviço.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-header">
+      <div class="svc-icon">🖥️</div>
+      <div class="svc-info">
+        <div class="svc-name">Criação de Landing Pages</div>
+        <div class="svc-obj">Página de destino criada do zero, unindo design e copy, para que o tráfego tenha um destino que realmente converta em vendas.</div>
+      </div>
+    </div>
+    <div class="service-body">
+      <div>
+        <p class="e-lbl">O que você recebe</p>
+        <ul class="e-list">
+          <li>Página criada do zero (vendas, leads ou institucional)</li>
+          <li>Copywriting alinhado ao público-alvo</li>
+          <li>Design fiel à identidade visual do negócio</li>
+          <li>Versão otimizada para mobile</li>
+        </ul>
+      </div>
+      <div>
+        <p class="e-lbl">O que não está incluso</p>
+        <p style="font-size:13px; color: var(--muted); margin-top: 24px; line-height: 1.65;">Hospedagem, domínio e manutenção após a entrega não fazem parte deste serviço.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-item">
+    <div class="service-header">
+      <div class="svc-icon">📍</div>
+      <div class="svc-info">
+        <div class="svc-name">Otimização de Google Meu Negócio</div>
+        <div class="svc-obj">Negócios locais que não aparecem nas primeiras buscas do Google deixam dinheiro na mesa todo dia. Resolvo isso.</div>
+      </div>
+    </div>
+    <div class="service-body">
+      <div>
+        <p class="e-lbl">O que você recebe</p>
+        <ul class="e-list">
+          <li>Criação ou auditoria da ficha no Google</li>
+          <li>Otimização completa do perfil</li>
+          <li>Ranqueamento para buscas locais por produto ou serviço</li>
+        </ul>
+      </div>
+      <div>
+        <p class="e-lbl">O que não está incluso</p>
+        <p style="font-size:13px; color: var(--muted); margin-top: 24px; line-height: 1.65;">Gestão mensal do perfil e postagens contínuas não fazem parte deste serviço.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="contato" id="contato">
+  <div>
+    <p class="contato-eyebrow">Vamos conversar</p>
+    <h2 class="contato-title">Quer saber se consigo<br>ajudar o seu negócio?</h2>
+  </div>
+  <div class="contato-links">
+    <a href="https://wa.me/5511940156597" class="clink" target="_blank">
+      <div class="clink-icon">💬</div>
+      <div>
+        <div class="clink-type">WhatsApp</div>
+        <div class="clink-value">(11) 94015-6597</div>
+      </div>
+    </a>
+    <a href="mailto:lucassantos.adsbr@gmail.com" class="clink">
+      <div class="clink-icon">✉️</div>
+      <div>
+        <div class="clink-type">E-mail</div>
+        <div class="clink-value">lucassantos.adsbr@gmail.com</div>
+      </div>
+    </a>
+    <a href="https://instagram.com/o__lucas_santos" class="clink" target="_blank">
+      <div class="clink-icon ig">📸</div>
+      <div>
+        <div class="clink-type">Instagram</div>
+        <div class="clink-value">@o__lucas_santos</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Lucas Santos · Tráfego Pago para Negócios Locais</p>
+</footer>
+
+</body>
+</html>
